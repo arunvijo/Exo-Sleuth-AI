@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exo-Sleuth AI: The Explainable Exoplanet Hunter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0f1f; /* Deep space blue */
+            color: #e0e0e0;
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(173, 216, 230, 0.1), transparent 20%),
+                radial-gradient(circle at 85% 30%, rgba(106, 90, 205, 0.1), transparent 25%),
+                radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.05), transparent 15%);
+        }
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        .glass-card {
+            background: rgba(18, 25, 49, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+        }
+        .feature-positive {
+            background: linear-gradient(90deg, rgba(34, 197, 94, 0.2) 0%, rgba(34, 197, 94, 0.8) 100%);
+        }
+        .feature-negative {
+            background: linear-gradient(90deg, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.8) 100%);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-card mx-4 my-2">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold font-orbitron text-white">Exo-Sleuth AI</h1>
+            <nav class="hidden md:flex space-x-6 text-gray-300">
+                <a href="#challenge" class="hover:text-white transition duration-300">The Challenge</a>
+                <a href="#solution" class="hover:text-white transition duration-300">Solution</a>
+                <a href="#demo" class="hover:text-white transition duration-300">Demo</a>
+                <a href="#team" class="hover:text-white transition duration-300">Team</a>
+            </nav>
+            <p class="text-sm font-semibold text-cyan-300">Team CosmoCoders</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 pt-24">
+
+        <!-- Hero Section -->
+        <section class="text-center py-20">
+            <h2 class="text-4xl md:text-6xl font-bold font-orbitron text-white mb-4">Unveiling New Worlds with<br>Explainable AI</h2>
+            <p class="max-w-3xl mx-auto text-lg text-gray-300 mb-8">
+                Exo-Sleuth AI is our answer to the NASA Space Apps Challenge. We go beyond simple prediction, providing a transparent and interactive tool to accelerate exoplanet discovery for scientists and space enthusiasts alike.
+            </p>
+            <a href="#demo" class="bg-cyan-500 text-black font-bold py-3 px-8 rounded-full hover:bg-cyan-400 transition duration-300 text-lg">See The Demo</a>
+        </section>
+
+        <!-- The Challenge Section -->
+        <section id="challenge" class="py-16">
+            <div class="glass-card p-8 md:p-12 grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-3xl font-bold font-orbitron text-white mb-4">The Bottleneck of Discovery</h3>
+                    <p class="text-gray-300 mb-4">NASA's Kepler, K2, and TESS missions have provided an ocean of data, but identifying true exoplanets is like finding a needle in a cosmic haystack. Manual analysis is slow and traditional AI models are often "black boxes," leaving scientists wondering *why* a prediction was made.</p>
+                    <ul class="list-disc list-inside space-y-2 text-cyan-300">
+                        <li><span class="text-gray-300">Vast and complex datasets</span></li>
+                        <li><span class="text-gray-300">Time-consuming manual verification</span></li>
+                        <li><span class="text-gray-300">Lack of transparency in AI predictions</span></li>
+                    </ul>
+                </div>
+                <div class="flex items-center justify-center">
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Solution Section -->
+        <section id="solution" class="py-16">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold font-orbitron text-white">Our Solution: Explainable AI</h3>
+                <p class="text-gray-300 max-w-2xl mx-auto mt-2">We built a platform that not only automates exoplanet classification with high accuracy but, more importantly, *explains its reasoning*.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card p-6 text-center">
+                    <h4 class="text-xl font-bold font-orbitron text-white mb-2">Automated Classification</h4>
+                    <p class="text-gray-400">A robust LightGBM model trained on unified Kepler, K2, and TESS data to achieve over 97% accuracy.</p>
+                </div>
+                <div class="glass-card p-6 text-center border-2 border-cyan-400 shadow-lg shadow-cyan-500/20">
+                    <h4 class="text-xl font-bold font-orbitron text-white mb-2">Transparent Insights (XAI)</h4>
+                    <p class="text-gray-400">Using the SHAP framework, our tool visualizes the key factors driving each prediction, building trust and providing deeper insights.</p>
+                </div>
+                <div class="glass-card p-6 text-center">
+                    <h4 class="text-xl font-bold font-orbitron text-white mb-2">Interactive Interface</h4>
+                    <p class="text-gray-400">A clean, user-friendly web app that allows anyone to explore candidate data and understand the AI's logic.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Demo Section -->
+        <section id="demo" class="py-16">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold font-orbitron text-white">The 'Sleuth' in Action</h3>
+                <p class="text-gray-300 max-w-2xl mx-auto mt-2">Select a sample Kepler Object of Interest (KOI) below to see a mock-up of our AI analysis.
+                </p>
+            </div>
+            <div class="glass-card p-8 md:p-12">
+                <div class="mb-8">
+                    <label for="koi-selector" class="block mb-2 text-sm font-medium text-gray-300">Select Candidate:</label>
+                    <select id="koi-selector" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-cyan-500 focus:border-cyan-500 block w-full md:w-1/3 p-2.5">
+                        <option value="koi1" selected>KOI-701.01 (Confirmed Planet)</option>
+                        <option value="koi2">KOI-1430.01 (Confirmed Planet)</option>
+                        <option value="koi3">KOI-8452.01 (False Positive)</option>
+                    </select>
+                </div>
+
+                <div class="grid lg:grid-cols-5 gap-8">
+                    <!-- Light Curve & Prediction -->
+                    <div class="lg:col-span-3">
+                        <h4 class="text-xl font-bold font-orbitron text-white mb-4">Transit Light Curve</h4>
+                        <div class="glass-card p-4 h-80">
+                            <canvas id="lightCurveChart"></canvas>
+                        </div>
+                        <div class="mt-6 text-center">
+                            <h5 class="text-gray-400 text-sm">AI PREDICTION</h5>
+                            <p id="prediction-text" class="text-3xl font-bold font-orbitron text-cyan-300"></p>
+                            <p id="confidence-text" class="text-lg text-gray-300"></p>
+                        </div>
+                    </div>
+
+                    <!-- XAI Explanation -->
+                    <div class="lg:col-span-2">
+                        <h4 class="text-xl font-bold font-orbitron text-white mb-4">Why this prediction? (XAI)</h4>
+                        <p class="text-sm text-gray-400 mb-4">Features pushing the model's decision. Red indicates a positive influence (towards 'Exoplanet'), Blue a negative one.</p>
+                        <div id="shap-explanation" class="space-y-3">
+                            <!-- SHAP bars will be dynamically inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Team Section -->
+        <section id="team" class="py-16">
+             <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold font-orbitron text-white">Meet the CosmoCoders</h3>
+            </div>
+            <div class="flex flex-wrap justify-center gap-8">
+                 <div class="text-center text-gray-300">
+                    <p class="text-xl font-semibold text-white">Your Name 1</p>
+                    <p class="text-cyan-400">AI/ML Lead</p>
+                </div>
+                 <div class="text-center text-gray-300">
+                    <p class="text-xl font-semibold text-white">Your Name 2</p>
+                    <p class="text-cyan-400">Data Scientist</p>
+                </div>
+                 <div class="text-center text-gray-300">
+                    <p class="text-xl font-semibold text-white">Your Name 3</p>
+                    <p class="text-cyan-400">Web Developer</p>
+                </div>
+                 <div class="text-center text-gray-300">
+                    <p class="text-xl font-semibold text-white">Your Name 4</p>
+                    <p class="text-cyan-400">UI/UX Designer</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 mt-20">
+        <div class="container mx-auto px-6 py-6 text-center text-gray-500">
+            <p>Project by Team CosmoCoders for the 2025 NASA Space Apps Challenge - Kochi Event.</p>
+            <p class="text-sm mt-2">This project uses publicly available data from NASA's Kepler, K2, and TESS missions.</p>
+        </div>
+    </footer>
+
+    <script>
+        const koiData = {
+            koi1: {
+                prediction: "CONFIRMED PLANET",
+                confidence: "98.2% Confidence",
+                lightCurveDip: 0.9995,
+                shap: [
+                    { feature: 'Transit Duration (hrs)', value: 0.8, positive: true },
+                    { feature: 'Transit Depth (ppm)', value: 0.7, positive: true },
+                    { feature: 'Orbital Period (days)', value: 0.5, positive: true },
+                    { feature: 'Stellar Radius (solar radii)', value: 0.2, positive: true },
+                    { feature: 'Insolation Flux (earth flux)', value: -0.3, positive: false },
+                ]
+            },
+            koi2: {
+                prediction: "CONFIRMED PLANET",
+                confidence: "95.7% Confidence",
+                lightCurveDip: 0.9992,
+                shap: [
+                    { feature: 'Transit Depth (ppm)', value: 0.85, positive: true },
+                    { feature: 'Orbital Period (days)', value: 0.75, positive: true },
+                    { feature: 'Transit Duration (hrs)', value: 0.6, positive: true },
+                    { feature: 'Stellar Effective Temp (K)', value: -0.2, positive: false },
+                    { feature: 'Stellar Surface Gravity (log10(cm/s^2))', value: -0.4, positive: false },
+                ]
+            },
+            koi3: {
+                prediction: "FALSE POSITIVE",
+                confidence: "99.1% Confidence",
+                lightCurveDip: 1.0, 
+                shap: [
+                    { feature: 'Transit Signal-to-Noise', value: -0.9, positive: false },
+                    { feature: 'Transit Depth (ppm)', value: -0.75, positive: false },
+                    { feature: 'Orbital Period (days)', value: -0.5, positive: false },
+                    { feature: 'Transit Duration (hrs)', value: -0.3, positive: false },
+                    { feature: 'Stellar Radius (solar radii)', value: 0.2, positive: true },
+                ]
+            }
+        };
+
+        const predictionTextEl = document.getElementById('prediction-text');
+        const confidenceTextEl = document.getElementById('confidence-text');
+        const shapContainer = document.getElementById('shap-explanation');
+        const koiSelector = document.getElementById('koi-selector');
+        const ctx = document.getElementById('lightCurveChart').getContext('2d');
+        
+        let lightCurveChart;
+
+        function createChart(dipValue) {
+            const labels = Array.from({ length: 50 }, (_, i) => i + 1);
+            const data = Array(50).fill(1.0);
+            
+            if (dipValue < 1.0) {
+                data[23] = dipValue + 0.0002;
+                data[24] = dipValue;
+                data[25] = dipValue;
+                data[26] = dipValue + 0.0002;
+            }
+
+            if (lightCurveChart) {
+                lightCurveChart.destroy();
+            }
+
+            lightCurveChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Relative Flux',
+                        data: data,
+                        borderColor: 'rgb(56, 189, 248)',
+                        backgroundColor: 'rgba(56, 189, 248, 0.2)',
+                        borderWidth: 2,
+                        pointRadius: 0,
+                        tension: 0.1,
+                        fill: true,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            suggestedMin: 0.999,
+                            suggestedMax: 1.001,
+                            ticks: { color: '#9ca3af' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                        },
+                        x: {
+                            ticks: { color: '#9ca3af' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            title: { display: true, text: 'Time', color: '#9ca3af'}
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function updateDisplay(koiId) {
+            const data = koiData[koiId];
+
+            predictionTextEl.textContent = data.prediction;
+            confidenceTextEl.textContent = data.confidence;
+            predictionTextEl.className = data.prediction === "FALSE POSITIVE" 
+                ? 'text-3xl font-bold font-orbitron text-red-400'
+                : 'text-3xl font-bold font-orbitron text-cyan-300';
+
+            shapContainer.innerHTML = '';
+            data.shap.sort((a,b) => Math.abs(b.value) - Math.abs(a.value));
+            data.shap.forEach(item => {
+                const barContainer = document.createElement('div');
+                barContainer.className = 'w-full';
+                
+                const label = document.createElement('div');
+                label.className = 'text-xs text-gray-300 mb-1 flex justify-between';
+                label.innerHTML = `<span>${item.feature}</span><span>${item.value.toFixed(2)}</span>`;
+
+                const barOuter = document.createElement('div');
+                barOuter.className = 'w-full bg-gray-700 rounded-full h-2.5';
+                
+                const barInner = document.createElement('div');
+                barInner.className = `h-2.5 rounded-full ${item.positive ? 'feature-positive' : 'feature-negative'}`;
+                barInner.style.width = `${Math.abs(item.value) * 100}%`;
+
+                barOuter.appendChild(barInner);
+                barContainer.appendChild(label);
+                barContainer.appendChild(barOuter);
+                shapContainer.appendChild(barContainer);
+            });
+
+            createChart(data.lightCurveDip);
+        }
+
+        koiSelector.addEventListener('change', (e) => {
+            updateDisplay(e.target.value);
+        });
+
+        window.addEventListener('load', () => {
+            updateDisplay('koi1');
+        });
+
+    </script>
+</body>
+</html>
+
